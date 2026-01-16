@@ -1,0 +1,82 @@
+# Root .gitignore for RTSP Project
+
+# ============================================
+# Frontend (React)
+# ============================================
+RSTP/node_modules/
+RSTP/.pnp
+RSTP/.pnp.js
+RSTP/build/
+RSTP/coverage/
+RSTP/.env.local
+RSTP/.env.development.local
+RSTP/.env.test.local
+RSTP/.env.production.local
+RSTP/npm-debug.log*
+RSTP/yarn-debug.log*
+RSTP/yarn-error.log*
+
+# ============================================
+# Backend (Python/Flask)
+# ============================================
+RSTP Backend/__pycache__/
+RSTP Backend/*.py[cod]
+RSTP Backend/*$py.class
+RSTP Backend/*.so
+RSTP Backend/.Python
+RSTP Backend/env/
+RSTP Backend/venv/
+RSTP Backend/ENV/
+RSTP Backend/.venv
+RSTP Backend/*.env
+RSTP Backend/*.log
+RSTP Backend/.pytest_cache/
+RSTP Backend/.coverage
+RSTP Backend/htmlcov/
+
+# ============================================
+# IDE & Editor
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ============================================
+# Environment Variables
+# ============================================
+.env
+.env.local
+.env.*.local
+
+# ============================================
+# Logs
+# ============================================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ============================================
+# OS Files
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# ============================================
+# Temporary Files
+# ============================================
+*.tmp
+*.temp
+*.bak
+*.swp
+*~

@@ -1,0 +1,524 @@
+.video-player-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+  margin: 0;
+}
+
+/* TV Frame/Bezel - Premium Design */
+.tv-frame {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  background: linear-gradient(135deg, 
+    #2a2a2a 0%, 
+    #1a1a1a 15%, 
+    #0a0a0a 30%,
+    #1a1a1a 50%,
+    #0a0a0a 70%,
+    #1a1a1a 85%, 
+    #2a2a2a 100%
+  );
+  border-radius: 32px;
+  padding: 28px;
+  box-shadow: 
+    0 50px 120px rgba(0, 0, 0, 0.95),
+    0 20px 60px rgba(0, 0, 0, 0.8),
+    inset 0 4px 20px rgba(255, 255, 255, 0.1),
+    inset 0 -4px 20px rgba(0, 0, 0, 0.7),
+    0 0 0 2px rgba(60, 60, 60, 0.5),
+    0 0 40px rgba(0, 212, 255, 0.2);
+  border: 5px solid rgba(40, 40, 40, 0.95);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: visible;
+  z-index: 1;
+}
+
+.tv-frame::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  border: 3px solid rgba(0, 0, 0, 0.8);
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9);
+}
+
+.tv-frame::after {
+  content: 'PREMIUM';
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 24px;
+  background: linear-gradient(135deg, 
+    rgba(0, 212, 255, 0.25) 0%, 
+    rgba(138, 43, 226, 0.25) 50%,
+    rgba(0, 212, 255, 0.25) 100%
+  );
+  border-radius: 12px;
+  box-shadow: 
+    0 3px 10px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 0 20px rgba(0, 212, 255, 0.4);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+  animation: premiumGlow 3s ease-in-out infinite;
+}
+
+@keyframes premiumGlow {
+  0%, 100% {
+    box-shadow: 
+      0 3px 10px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15),
+      0 0 20px rgba(0, 212, 255, 0.4);
+  }
+  50% {
+    box-shadow: 
+      0 3px 10px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 0 30px rgba(0, 212, 255, 0.6),
+      0 0 40px rgba(138, 43, 226, 0.4);
+  }
+}
+
+.tv-frame:hover {
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: 
+    0 60px 150px rgba(0, 212, 255, 0.5),
+    0 20px 60px rgba(0, 0, 0, 0.8),
+    inset 0 4px 20px rgba(255, 255, 255, 0.15),
+    inset 0 -4px 20px rgba(0, 0, 0, 0.7),
+    0 0 0 2px rgba(0, 212, 255, 0.4),
+    0 0 60px rgba(0, 212, 255, 0.4),
+    0 0 100px rgba(138, 43, 226, 0.3);
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+/* TV Screen (Inner display area) */
+.tv-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 
+    inset 0 0 120px rgba(0, 0, 0, 0.98),
+    inset 0 2px 25px rgba(0, 0, 0, 0.9),
+    0 0 60px rgba(0, 212, 255, 0.3),
+    0 0 120px rgba(138, 43, 226, 0.25);
+  border: 2px solid rgba(0, 0, 0, 0.95);
+  position: relative;
+  z-index: 0;
+  min-height: 400px;
+}
+
+.tv-screen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 212, 255, 0.12) 0%,
+    transparent 25%,
+    transparent 75%,
+    rgba(138, 43, 226, 0.12) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+  animation: screenGlow 4s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+@keyframes screenGlow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.tv-screen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(0, 212, 255, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(138, 43, 226, 0.18) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+  animation: ambientGlow 6s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+@keyframes ambientGlow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+
+.video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 0;
+  filter: brightness(1.05) contrast(1.02);
+}
+
+.video-element:hover {
+  filter: brightness(1.1) contrast(1.05);
+}
+
+.overlays-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.overlay-item {
+  position: absolute;
+  pointer-events: all;
+  cursor: move;
+  border: 2px solid #00d4ff;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(138, 43, 226, 0.1) 100%);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}
+
+.overlay-item:hover {
+  border-color: #00ffff;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.25) 0%, rgba(138, 43, 226, 0.2) 100%);
+  box-shadow: 
+    0 0 25px rgba(0, 212, 255, 0.6),
+    inset 0 0 20px rgba(0, 212, 255, 0.1);
+  transform: scale(1.02);
+}
+
+.overlay-text {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  padding: 8px;
+  word-wrap: break-word;
+  overflow: hidden;
+}
+
+.overlay-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.overlay-error {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff4444;
+  font-size: 12px;
+  background: rgba(255, 68, 68, 0.1);
+}
+
+.overlay-handle {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  color: #00d4ff;
+  font-size: 14px;
+  cursor: grab;
+  user-select: none;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 4px 6px;
+  border-radius: 4px;
+  backdrop-filter: blur(5px);
+  font-weight: bold;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.overlay-item:hover .overlay-handle {
+  opacity: 1;
+  transform: scale(1.1);
+  background: rgba(0, 212, 255, 0.2);
+}
+
+.overlay-item:active .overlay-handle {
+  cursor: grabbing;
+}
+
+/* TV Stand/Base - Premium Design */
+.tv-stand {
+  width: 55%;
+  max-width: 400px;
+  height: 30px;
+  background: linear-gradient(135deg, 
+    #2a2a2a 0%, 
+    #1a1a1a 25%, 
+    #0a0a0a 50%, 
+    #1a1a1a 75%, 
+    #2a2a2a 100%
+  );
+  border-radius: 0 0 18px 18px;
+  margin-top: -10px;
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.95),
+    inset 0 4px 10px rgba(255, 255, 255, 0.06),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.85),
+    0 0 30px rgba(0, 212, 255, 0.15);
+  border: 3px solid rgba(50, 50, 50, 0.95);
+  border-top: none;
+  position: relative;
+  z-index: 0;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tv-stand:hover {
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.95),
+    inset 0 4px 10px rgba(255, 255, 255, 0.08),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.85),
+    0 0 40px rgba(0, 212, 255, 0.25);
+}
+
+.tv-stand::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40%;
+  height: 6px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(100, 100, 100, 0.5), 
+    rgba(150, 150, 150, 0.3),
+    rgba(100, 100, 100, 0.5), 
+    transparent
+  );
+  border-radius: 0 0 4px 4px;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6);
+}
+
+.tv-stand::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 10px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9);
+}
+
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #000000 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.video-placeholder::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+  z-index: 0;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.placeholder-content {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.placeholder-content svg {
+  color: #00d4ff;
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.placeholder-content p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+.placeholder-hint {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 1rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.placeholder-hint code {
+  background: rgba(0, 212, 255, 0.2);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  font-family: 'Courier New', monospace;
+  display: inline-block;
+  margin: 0.5rem 0;
+  word-break: break-all;
+  transition: all 0.3s ease;
+}
+
+.placeholder-hint code:hover {
+  background: rgba(0, 212, 255, 0.3);
+  border-color: rgba(0, 212, 255, 0.5);
+  transform: scale(1.02);
+}
+
+/* Resizable handle styling */
+.react-resizable-handle {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #00d4ff 0%, #8a2be2 100%);
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  bottom: -12px;
+  right: -12px;
+  cursor: se-resize;
+  z-index: 20;
+  box-shadow: 
+    0 4px 12px rgba(0, 212, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.react-resizable-handle:hover {
+  background: linear-gradient(135deg, #00ffff 0%, #ff1493 100%);
+  transform: scale(1.3) rotate(45deg);
+  box-shadow: 
+    0 6px 20px rgba(0, 212, 255, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.react-resizable-handle:active {
+  transform: scale(1.1) rotate(45deg);
+}
+
+.react-resizable-handle::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.react-resizable-handle::before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
